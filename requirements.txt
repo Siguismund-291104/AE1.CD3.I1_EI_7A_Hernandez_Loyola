@@ -1,0 +1,8 @@
+tensorflow==2.21.0
+keras==3.13.2
+numpy==2.4.4
+h5py==3.14.0
+pillow==12.1.1
+matplotlib
+ipywidgets
+jupyter
