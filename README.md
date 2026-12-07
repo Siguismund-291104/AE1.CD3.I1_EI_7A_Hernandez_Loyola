@@ -56,7 +56,7 @@ Usamos el conjunto público **LC25000** (Borkowski et al., 2019): imágenes de 7
 | `datos/EI/Validacion` | 300 | 1 500 |
 | `datos/EI/Prueba` | 300 | 1 500 |
 
-Las imágenes pesan 1.3 GB, así que **no están en el repositorio**. Las carpetas vacías marcan dónde van. Para correr el notebook, copia ahí las imágenes de cada clase o descarga LC25000 desde [Kaggle](https://www.kaggle.com/datasets/andrewmvd/lung-and-colon-cancer-histopathological-images) y repártelas con la misma proporción.
+Las 17 000 imágenes (1.3 GB) están incluidas en el repositorio, ya separadas en las tres carpetas. El conjunto original se puede descargar de [Kaggle](https://www.kaggle.com/datasets/andrewmvd/lung-and-colon-cancer-histopathological-images).
 
 ## Arquitectura
 
@@ -102,11 +102,12 @@ AE1.CD3.I1_EI_7A_Hernandez_Loyola/
 ├── src/
 │   └── predecir.py                            clasifica imágenes desde la terminal
 ├── datos/EI/
-│   ├── Entrenamiento/<clase>/                 2 800 imágenes por clase (no incluidas)
-│   ├── Validacion/<clase>/                    300 imágenes por clase (no incluidas)
-│   ├── Prueba/<clase>/                        300 imágenes por clase (no incluidas)
+│   ├── Entrenamiento/<clase>/                 2 800 imágenes por clase
+│   ├── Validacion/<clase>/                    300 imágenes por clase
+│   ├── Prueba/<clase>/                        300 imágenes por clase
 │   └── modelo/
-│       └── CNNEI1.weights.h5                  pesos de la red entrenada
+│       ├── CNNEI1.keras                       modelo final completo (Git LFS)
+│       └── CNNEI1.weights.h5                  pesos del modelo final
 ├── imagenes/
 │   ├── figuras/                               gráficas y diagramas
 │   └── ejemplos/                              una imagen de prueba por clase y un gato
@@ -130,9 +131,9 @@ AE1.CD3.I1_EI_7A_Hernandez_Loyola/
    python src/predecir.py "imagenes/ejemplos/*"
    ```
 
-3. Para volver a entrenar, copia las imágenes en `datos/EI/` y abre el notebook con Jupyter. La primera celda agrega las DLL de CUDA del entorno para usar la GPU. Si no tienes GPU, bórrala y el entrenamiento correrá en CPU (mucho más lento).
+3. Para volver a entrenar, abre el notebook con Jupyter. La primera celda agrega las DLL de CUDA del entorno para usar la GPU. Si no tienes GPU, bórrala y el entrenamiento correrá en CPU (mucho más lento).
 
-El modelo completo `CNNEI1.keras` pesa 190 MB y GitHub no acepta archivos de más de 100 MB, por eso está en la sección **Releases** del repositorio. Para usarlo, descárgalo y ponlo en `datos/EI/modelo/`.
+El modelo completo `CNNEI1.keras` pesa 190 MB, más que el límite de 100 MB de GitHub, por eso los archivos `.keras` se guardan con **Git LFS**. Para descargarlos al clonar, instala Git LFS y corre `git lfs pull`.
 
 ## Demostración
 
